@@ -1,0 +1,27 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Europe/London 30 8 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Read and follow <YOUR_REPO_PATH>/docs/daily-growth-prompt.md using <YOUR_REPO_PATH>/.agents/skills/growth-operator/SKILL.md and <YOUR_REPO_PATH>/docs/growth-experiments-log.md. Target Google Ads customer_id <YOUR_GADS_CUSTOMER_ID> and deliver the digest to <YOUR_EMAIL> (if an email sender is granted below; otherwise save to /tmp/daily-growth-pulse.html and print the summary in chat)."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Growth & Ads Watchdog",
+  "description": "Every morning at 8:30 AM, runs docs/daily-growth-prompt.md for a read-only 8-channel Attribution Table, Paid Search + SEO + AI-Search pulse, and urgent tripwires, with a full human-in-the-loop review on Mondays.",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file://<YOUR_REPO_PATH>"
+    ],
+    "access_grants": [
+      "mcp(google-ads/customers_list_accessible_customers)",
+      "mcp(google-ads/search_search)",
+      "mcp(posthog/exec)",
+      "read_file(<YOUR_REPO_PATH>)",
+      "write_file(<YOUR_REPO_PATH>/docs/growth-experiments-log.md)",
+      "write_file(/tmp/daily-growth-pulse.html)",
+      "command(git -C <YOUR_REPO_PATH> log)"
+    ]
+  }
+}
