@@ -4,10 +4,10 @@
 
 ## Fastest Setup (Copy-Paste Into Gemini / Antigravity or Claude Code)
 
-Unzip this folder into your project (or drop it anywhere locally) and paste this prompt into your AI coding agent:
+Clone this repo (or download it locally) and paste this prompt into your AI coding agent:
 
 ```text
-Read growth-operator-kit/README.md and set up this AI Growth Operator & Daily Watchdog kit for my repo:
+Read ai-growth-watchdog/README.md and set up this AI Growth Operator & Daily Watchdog kit for my repo:
 1. Ask me for my Google Ads Customer ID, target Brand & Non-Brand CPA, protected landing page URLs, timezone, and email address (and whether I'm using Gemini/Antigravity or Claude Code).
 2. Install SKILL.md, experiments-log-template.md, and daily-prompt.md into the right paths for my tool with all placeholders filled in.
 3. Check which MCP servers I already have connected (Google Ads, PostHog, Stripe, Search Console, Gmail) and tell me any missing ones to connect.
